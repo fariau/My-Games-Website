@@ -46,11 +46,26 @@
             z-index: -1;
             pointer-events: none;
             background:
-                radial-gradient(ellipse 42% 30% at 90% 10%, rgba(47, 169, 140, .26), transparent 70%),
-                radial-gradient(ellipse 38% 30% at 6% 62%, rgba(47, 169, 140, .18), transparent 70%),
-                radial-gradient(ellipse 50% 28% at 55% 100%, rgba(79, 195, 161, .15), transparent 70%),
+                radial-gradient(ellipse 42% 30% at 90% 10%, rgba(47, 169, 140, .38), transparent 70%),
+                radial-gradient(ellipse 38% 30% at 6% 62%, rgba(47, 169, 140, .28), transparent 70%),
+                radial-gradient(ellipse 50% 28% at 55% 100%, rgba(79, 195, 161, .22), transparent 70%),
                 radial-gradient(ellipse 30% 22% at 40% 28%, rgba(79, 195, 161, .08), transparent 70%);
             animation: glowDrift 18s ease-in-out infinite alternate;
+        }
+
+        [data-theme="teal"] .section {
+            padding: 20px 24px 6px;
+            border-radius: 26px;
+            border: 1px solid rgba(79, 195, 161, .16);
+            background: linear-gradient(135deg, rgba(47, 169, 140, .17) 0%, rgba(47, 169, 140, .05) 50%, rgba(8, 9, 11, 0) 100%);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04);
+        }
+
+        @media (max-width: 720px) {
+            [data-theme="teal"] .section {
+                padding: 14px 12px 2px;
+                border-radius: 20px;
+            }
         }
 
         [data-theme="teal"] .hero {
@@ -281,11 +296,14 @@
         /* Nav */
         nav {
             position: sticky;
-            top: 0;
+            top: 14px;
             z-index: 20;
-            background: rgba(var(--bg-rgb), .78);
+            margin: 14px clamp(16px, 3vw, 48px) 0;
+            background: rgba(var(--bg-rgb), .72);
             backdrop-filter: blur(14px);
-            border-bottom: 1px solid var(--line);
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px -14px rgba(0, 0, 0, .6);
         }
 
         nav .wrap {
@@ -293,7 +311,8 @@
             align-items: center;
             justify-content: space-between;
             gap: 16px;
-            height: 56px;
+            height: 68px;
+            padding: 0 20px;
         }
 
         .brand {
@@ -736,6 +755,55 @@
         }
 
 
+        /* ===== Floating circles (background) ===== */
+        .orbs {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .orb {
+            position: absolute;
+            top: 0;
+            left: 0;
+            border-radius: 50%;
+            background: radial-gradient(circle at 32% 30%, color-mix(in srgb, var(--a2) 62%, transparent), color-mix(in srgb, var(--a1) 16%, transparent) 68%, transparent 100%);
+            filter: blur(1.5px);
+            opacity: .55;
+            animation: orbDrift var(--dur, 26s) ease-in-out infinite;
+            animation-delay: var(--delay, 0s);
+        }
+
+        .orb.ring {
+            background: none;
+            border: 2px solid color-mix(in srgb, var(--a2) 45%, transparent);
+            filter: none;
+            opacity: .6;
+        }
+
+        .orb.soft {
+            filter: blur(26px);
+            opacity: .45;
+        }
+
+        @keyframes orbDrift {
+
+            0%,
+            100% {
+                transform: translate(var(--x0), var(--y0)) scale(1);
+            }
+
+            33% {
+                transform: translate(var(--x1), var(--y1)) scale(1.18);
+            }
+
+            66% {
+                transform: translate(var(--x2), var(--y2)) scale(.88);
+            }
+        }
+
         /* ===== Animations ===== */
         @keyframes glowDrift {
             from {
@@ -865,6 +933,17 @@
                 display: none;
             }
 
+            nav {
+                margin: 10px 12px 0;
+                top: 10px;
+                border-radius: 16px;
+            }
+
+            nav .wrap {
+                height: 60px;
+                padding: 0 14px;
+            }
+
             .search {
                 width: auto;
                 flex: 1;
@@ -941,19 +1020,19 @@
            live   = game ka Vercel/online link (optional). Link ho to card wahi kholta hai
            desc   = hero mein dikhne wali chhoti line */
         const games = [
-            {name: "Addition Fun Game", folder: "Addition Fun Game", live: "https://addition-fun-game.vercel.app/", emoji: "➕", cat: "math", c1: "#3b6cff", c2: "#16b8ff", desc: "Add numbers fast and level up your maths skills."},
-            {name: "Counting Snake", folder: "Counting Snake", live: "https://counting-snake-game.vercel.app/", emoji: "🐍", cat: "arcade", c1: "#12b76a", c2: "#9be15d", desc: "Guide the snake and count your way to a high score."},
-            {name: "Fox Science Club", folder: "Fox Science Club", live: "https://science-game-self.vercel.app/", emoji: "🦊", cat: "learn", c1: "#ff7a3d", c2: "#ffb347", desc: "Join the fox and explore fun science facts."},
-            {name: "Froggy Jump Math", folder: "Froggy Jump Math", live: "https://froggy-jump-game.vercel.app/", emoji: "🐸", cat: "math", c1: "#14a37f", c2: "#5be3a5", desc: "Jump to the right answer before time runs out."},
-            {name: "Frog Jump Alphabet", folder: "Frog-Jump-Alphabet", live: "https://frog-jump-alphabet.vercel.app/", emoji: "🔤", cat: "learn", c1: "#7a5cff", c2: "#3fd0c9", desc: "Hop across the lily pads in alphabet order."},
-            {name: "Fruit Snake", folder: "Fruit Snake", live: "https://fruit-snake-game-mu.vercel.app/", emoji: "🍎", cat: "arcade", c1: "#f0325a", c2: "#ff8a5c", desc: "Eat the fruit, grow longer, and avoid the walls."},
-            {name: "Hunting Ghosts", folder: "Hunting-ghosts", live: "https://hunting-ghosts-game.vercel.app/", emoji: "👻", cat: "arcade", c1: "#5b3bd6", c2: "#b46bff", desc: "Track down the ghosts before they find you."},
-            {name: "Insertion Sort", folder: "Insertion sort", live: "https://insertion-sort-game.vercel.app/", emoji: "🔢", cat: "logic", c1: "#2f6bff", c2: "#8b5cff", desc: "See how insertion sort puts numbers in order."},
-            {name: "Maths Game", folder: "maths + game", live: "https://maths-addition-game.vercel.app/", emoji: "➗", cat: "math", c1: "#e6a700", c2: "#ff7a3d", desc: "A quick maths challenge for every level."},
-            {name: "Number Puzzle Game", folder: "Number Puzzle game", live: "https://number-puzzle-game-alpha.vercel.app/", emoji: "🧩", cat: "math", c1: "#d946ef", c2: "#6f7dff", desc: "Slide and solve the number puzzle."},
-            {name: "Penguin Slide", folder: "Penguin Slide", live: "https://penguin-move-game.vercel.app/", emoji: "🐧", cat: "arcade", c1: "#0ea5e9", c2: "#6ee7f9", desc: "Slide the penguin across the ice."},
-            {name: "Penguin Bubble", folder: "penguin-bubble", live: "https://penguin-sort-game.vercel.app/", emoji: "🫧", cat: "arcade", c1: "#2563eb", c2: "#38bdf8", desc: "Pop the bubbles with the penguin."},
-            {name: "Shapes Name", folder: "shapes name", live: "https://shapes-name-game.vercel.app/", emoji: "🔷", cat: "learn", c1: "#06b6d4", c2: "#6366f1", desc: "Learn the names of shapes and test yourself."}
+            { name: "Addition Fun Game", folder: "Addition Fun Game", live: "https://addition-fun-game.vercel.app/", emoji: "➕", cat: "math", c1: "#3b6cff", c2: "#16b8ff", desc: "Add numbers fast and level up your maths skills." },
+            { name: "Counting Snake", folder: "Counting Snake", live: "https://counting-snake-game.vercel.app/", emoji: "🐍", cat: "math", c1: "#12b76a", c2: "#9be15d", desc: "Guide the snake and count your way to a high score." },
+            { name: "Fox Science Club", folder: "Fox Science Club", live: "https://science-game-self.vercel.app/", emoji: "🦊", cat: "learn", c1: "#ff7a3d", c2: "#ffb347", desc: "Join the fox and explore fun science facts." },
+            { name: "Froggy Jump Math", folder: "Froggy Jump Math", live: "https://froggy-jump-game.vercel.app/", emoji: "🐸", cat: "math", c1: "#14a37f", c2: "#5be3a5", desc: "Jump to the right answer before time runs out." },
+            { name: "Frog Jump Alphabet", folder: "Frog-Jump-Alphabet", live: "https://frog-jump-alphabet.vercel.app/", emoji: "🔤", cat: "learn", c1: "#7a5cff", c2: "#3fd0c9", desc: "Hop across the lily pads in alphabet order." },
+            { name: "Fruit Snake", folder: "Fruit Snake", live: "https://fruit-snake-game-mu.vercel.app/", emoji: "🍎", cat: "arcade", c1: "#f0325a", c2: "#ff8a5c", desc: "Eat the fruit, grow longer, and avoid the walls." },
+            { name: "Hunting Ghosts", folder: "Hunting-ghosts", live: "https://hunting-ghosts-game.vercel.app/", emoji: "👻", cat: "arcade", c1: "#5b3bd6", c2: "#b46bff", desc: "Track down the ghosts before they find you." },
+            { name: "Insertion Sort", folder: "Insertion sort", live: "https://insertion-sort-game.vercel.app/", emoji: "🔢", cat: "logic", c1: "#2f6bff", c2: "#8b5cff", desc: "See how insertion sort puts numbers in order." },
+            { name: "Maths Game", folder: "maths + game", live: "https://maths-addition-game.vercel.app/", emoji: "➗", cat: "math", c1: "#e6a700", c2: "#ff7a3d", desc: "A quick maths challenge for every level." },
+            { name: "Number Puzzle Game", folder: "Number Puzzle game", live: "https://number-puzzle-game-alpha.vercel.app/", emoji: "🧩", cat: "math", c1: "#d946ef", c2: "#6f7dff", desc: "Slide and solve the number puzzle." },
+            { name: "Penguin Slide", folder: "Penguin Slide", live: "https://penguin-move-game.vercel.app/", emoji: "🐧", cat: "arcade", c1: "#0ea5e9", c2: "#6ee7f9", desc: "Slide the penguin across the ice." },
+            { name: "Penguin Bubble", folder: "penguin-bubble", live: "https://penguin-sort-game.vercel.app/", emoji: "🫧", cat: "arcade", c1: "#2563eb", c2: "#38bdf8", desc: "Pop the bubbles with the penguin." },
+            { name: "Shapes Name", folder: "shapes name", live: "https://shapes-name-game.vercel.app/", emoji: "🔷", cat: "learn", c1: "#06b6d4", c2: "#6366f1", desc: "Learn the names of shapes and test yourself." }
         ];
         const FILE = "index.html";
         /* Screenshots: "images" naam ka folder banayen aur har game ki picture
@@ -962,7 +1041,7 @@
         const IMG_DIR = "images";
         const IMG_EXT = "png";
         const shot = g => g.img || (IMG_DIR + "/" + encodeURIComponent(g.folder) + "." + IMG_EXT);
-        const CATS = {math: "Math", learn: "Learning", arcade: "Arcade", logic: "Logic"};
+        const CATS = { math: "Math", learn: "Learning", arcade: "Arcade", logic: "Logic" };
 
         const $ = id => document.getElementById(id);
         const href = g => g.live || (encodeURIComponent(g.folder) + "/" + FILE);
@@ -976,7 +1055,7 @@
             const a = document.createElement("a");
             a.className = "poster";
             a.href = href(g);
-            if (g.live) {a.target = "_blank"; a.rel = "noopener"; a.classList.add("is-live");}
+            if (g.live) { a.target = "_blank"; a.rel = "noopener"; a.classList.add("is-live"); }
             a.style.setProperty("--i", i);
             a.style.background = grad(g);
             a.innerHTML = '<span class="em"></span><span class="play-badge">Play</span><div class="meta"><b></b><small></small></div>';
@@ -986,17 +1065,17 @@
             const im = new Image();
             im.className = "shot";
             im.alt = "";
-            im.onload = () => {a.classList.add("has-img"); a.prepend(im);};
+            im.onload = () => { a.classList.add("has-img"); a.prepend(im); };
             im.src = shot(g);
             return a;
         }
 
         function reveal() {
             const secs = document.querySelectorAll(".section:not(.in)");
-            if (!("IntersectionObserver" in window)) {secs.forEach(x => x.classList.add("in")); return;}
+            if (!("IntersectionObserver" in window)) { secs.forEach(x => x.classList.add("in")); return; }
             const io = new IntersectionObserver(es => es.forEach(e => {
-                if (e.isIntersecting) {e.target.classList.add("in"); io.unobserve(e.target);}
-            }), {threshold: 0.12});
+                if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+            }), { threshold: 0.12 });
             secs.forEach(x => io.observe(x));
         }
 
@@ -1014,8 +1093,8 @@
                 const row = sec.querySelector(".row");
                 list.forEach((g, i) => row.appendChild(poster(g, i)));
                 const [l, r] = sec.querySelectorAll(".arrows button");
-                l.onclick = () => row.scrollBy({left: -420, behavior: "smooth"});
-                r.onclick = () => row.scrollBy({left: 420, behavior: "smooth"});
+                l.onclick = () => row.scrollBy({ left: -420, behavior: "smooth" });
+                r.onclick = () => row.scrollBy({ left: 420, behavior: "smooth" });
                 main.appendChild(sec);
             });
             reveal();
@@ -1083,6 +1162,32 @@
                 }
             });
         })();
+        /* Background mein idhr udhr ghoomte circles */
+        (function orbs() {
+            const box = document.createElement("div");
+            box.className = "orbs";
+            box.setAttribute("aria-hidden", "true");
+            const rnd = (a, b) => a + Math.random() * (b - a);
+            const specs = [
+                { size: 340, type: "soft" }, { size: 280, type: "soft" }, { size: 200, type: "" }, { size: 150, type: "" },
+                { size: 110, type: "" }, { size: 240, type: "ring" }, { size: 150, type: "ring" }, { size: 80, type: "" },
+                { size: 190, type: "soft" }, { size: 90, type: "ring" }
+            ];
+            specs.forEach((o, i) => {
+                const d = document.createElement("div");
+                d.className = "orb " + o.type;
+                d.style.width = d.style.height = o.size + "px";
+                for (let k = 0; k < 3; k++) {
+                    d.style.setProperty("--x" + k, rnd(-5, 100).toFixed(0) + "vw");
+                    d.style.setProperty("--y" + k, rnd(-5, 100).toFixed(0) + "vh");
+                }
+                d.style.setProperty("--dur", rnd(20, 38).toFixed(0) + "s");
+                d.style.setProperty("--delay", (-rnd(0, 30)).toFixed(0) + "s");
+                box.appendChild(d);
+            });
+            document.body.prepend(box);
+        })();
+
         renderRows();
         {
             const bn = $("brand-name"), hl = document.createElement("span");
